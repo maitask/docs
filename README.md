@@ -23,8 +23,6 @@ npm run start
 - `theme.config.tsx`: theme and site configuration
 - `public/`: favicon and transparent brand mark assets
 
-## Writing Rules
+## Notes
 
-- Document implemented behavior only; do not describe planned work as complete.
-- Prefer stable architecture and operation guidance over line counts, stale version claims, or roadmap status.
-- Keep commit message subjects and bodies concise, formal, and in English. Do not use `fix:`, `feat:`, or other Conventional Commit prefixes unless tooling requires them.
+- Keep pages concise, formal, and aligned with current implemented contracts (see `CLAUDE.md`).
