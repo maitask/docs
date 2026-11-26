@@ -1,14 +1,15 @@
 # Service-to-Service Authentication
 
-Maitask uses HMAC authentication for trusted Runtime-to-Plane calls.
+Maitask uses HMAC authentication for trusted service-to-service calls between Plane and Runtime.
 
 ## Headers
 
 - `X-Service-ID`
 - `X-Timestamp`
+- `X-Request-Nonce`
 - `X-Signature`
 
-`X-Signature` is generated from `service_id + timestamp + request_body` using shared secret HMAC-SHA256.
+`X-Signature` is lowercase hexadecimal HMAC-SHA256 generated from the canonical string `method + "\n" + path_and_query + "\n" + service_id + "\n" + timestamp + "\n" + nonce + "\n" + body` using the shared secret.
 
 ## Plane Configuration
 
@@ -29,7 +30,8 @@ SERVICE_SECRET=your-secure-secret
 
 1. service ID must be registered
 2. timestamp must be within allowed drift window
-3. signature must match expected HMAC
+3. request nonce must not be replayed within the cache window
+4. signature must match expected HMAC
 
 ## Operational Requirements
 

@@ -35,4 +35,4 @@ planner and credential failures stop the node.
 
 ## Where should package metadata be managed?
 
-Manage published package metadata in Plane. Runtime should be treated as execution engine and cache layer.
+Manage published packages and metadata in Plane. Plane resolves package versions and sends `code` and `version` inline on each execute request; managed Runtime workers operate as stateless execution engines without keeping a package catalog, while `~/.maitask/packages` (`MAITASK_PACKAGES_DIR`) is only for isolated local CLI checks.

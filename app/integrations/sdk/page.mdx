@@ -1,38 +1,68 @@
-# SDK Guide
+# HTTP / REST Integration
 
-## JavaScript / TypeScript
+Maitask exposes HTTP/REST endpoints through Plane (`https://api.maitask.com` in production, or `http://localhost:18181` in local development). Send requests directly to the Plane API origin without an extra `/api` path prefix.
 
-```bash
-npm install @maitask/sdk
-```
+## JavaScript / TypeScript (`fetch`)
+
+Authenticate with either an API key (`Authorization: ApiKey <key>` or `X-API-Key`) created via `/auth/tokens`, or a bearer token from `POST /auth/login`.
 
 ```ts
-import { MaitaskClient } from '@maitask/sdk'
+const baseUrl = process.env.MAITASK_API_URL ?? 'https://api.maitask.com'
 
-const client = new MaitaskClient({
-  planeUrl: 'http://localhost:8001',
-  runtimeUrl: 'http://localhost:8080'
+const loginRes = await fetch(`${baseUrl}/auth/login`, {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({
+    username: '<your-username>',
+    password: '<your-password>'
+  })
 })
+const loginJson = await loginRes.json()
+const accessToken = loginJson.data.access_token
 
-await client.login('user@example.com', 'password')
-const result = await client.runtime.execute('csv-parser', {
-  data: 'name,age\\nAlice,30'
+const execRes = await fetch(`${baseUrl}/executions`, {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    Authorization: `Bearer ${accessToken}`
+  },
+  body: JSON.stringify({
+    package_name: '@maitask/csv-parser',
+    input_data: { text: 'name,age\nAlice,30' },
+    options: {}
+  })
 })
+const execution = await execRes.json()
 ```
 
-## Python
-
-```bash
-pip install maitask
-```
+## Python (`requests`)
 
 ```python
-from maitask import MaitaskClient
+import os
+import requests
 
-client = MaitaskClient(
-    plane_url="http://localhost:8001",
-    runtime_url="http://localhost:8080"
+base_url = os.environ.get("MAITASK_API_URL", "http://localhost:18181")
+
+login_resp = requests.post(
+    f"{base_url}/auth/login",
+    json={"username": "<your-username>", "password": "<your-password>"},
+    timeout=30,
 )
-client.login("user@example.com", "password")
-result = client.runtime.execute("csv-parser", {"data": "name,age\\nAlice,30"})
+login_resp.raise_for_status()
+token = login_resp.json()["data"]["access_token"]
+
+exec_resp = requests.post(
+    f"{base_url}/executions",
+    headers={"Authorization": f"Bearer {token}"},
+    json={
+        "package_name": "@maitask/csv-parser",
+        "input_data": {"text": "name,age\nAlice,30"},
+        "options": {},
+    },
+    timeout=30,
+)
+exec_resp.raise_for_status()
+execution = exec_resp.json()
 ```
+
+When using a user-owned API key from `/auth/tokens`, replace `Authorization: Bearer ...` with `Authorization: ApiKey <your-api-key>` (no `/auth/login` call required).

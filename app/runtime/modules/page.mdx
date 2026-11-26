@@ -1,9 +1,19 @@
 # Package Development
 
-## Minimal Package Files
+## Package Files
+
+Required:
 
 - `package.json`
 - `index.js`
+
+Optional / recommended:
+
+- `index.d.ts`
+- `README.md`
+- `example.json`: runnable sample `input` / `options` fixture used for playground and regression checks
+
+Include those in `"files"` inside `package.json`, along with localized `keywords` in `maitask.locales.en` and `maitask.locales.zh`.
 
 ## Example `package.json`
 
@@ -13,9 +23,42 @@
   "version": "1.0.0",
   "description": "Example package",
   "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md",
+    "example.json"
+  ],
+  "keywords": [
+    "maitask",
+    "example"
+  ],
+  "display_name": "My Package",
+  "category": "Data Processing & Transformation",
   "maitask": {
-    "type": "module",
-    "category": "utilities"
+    "locales": {
+      "en": {
+        "display_name": "My Package",
+        "description": "Example package",
+        "category": "Data Processing & Transformation",
+        "keywords": ["maitask", "example"]
+      },
+      "zh": {
+        "display_name": "我的任务包",
+        "description": "示例任务包",
+        "category": "数据处理与转换",
+        "keywords": ["任务包", "示例"]
+      }
+    },
+    "schemas": {
+      "input": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "title": "Text" }
+        }
+      }
+    }
   }
 }
 ```
@@ -23,15 +66,29 @@
 ## Execute Function Contract
 
 ```javascript
-async function execute(input, options, context) {
+async function execute(input, options = {}, context = {}) {
   if (!input) {
-    return { success: false, error: 'input is required' }
+    return {
+      success: false,
+      error: {
+        message: 'input is required',
+        code: 'INVALID_INPUT',
+        type: 'ValidationError'
+      },
+      metadata: {
+        contract_version: '2026-06-27',
+        timestamp: new Date().toISOString()
+      }
+    }
   }
 
   return {
     success: true,
-    data: input,
-    timestamp: new Date().toISOString()
+    data: { items: [{ index: 0, id: 'result', data: input }] },
+    metadata: {
+      contract_version: '2026-06-27',
+      timestamp: new Date().toISOString()
+    }
   }
 }
 

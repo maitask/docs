@@ -3,9 +3,9 @@
 ## Service Startup Failures
 
 ```bash
-lsof -i :8080
-lsof -i :8001
-lsof -i :3000
+lsof -i :18182 # Runtime HTTP
+lsof -i :18181 # Plane API
+lsof -i :18180 # Console frontend
 pg_isready
 redis-cli ping
 ```

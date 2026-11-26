@@ -50,10 +50,11 @@ Every protected request carries:
 
 - `X-Service-ID`
 - `X-Timestamp`: Unix seconds within five minutes of Runtime time
+- `X-Request-Nonce`: unique per-request nonce
 - `X-Signature`: lowercase hexadecimal HMAC-SHA256
 
-The signed bytes are the concatenation of service ID, timestamp, and the exact
-HTTP request body. Plane's Runtime gateway generates these headers.
+The canonical signed string is `method + "\n" + path_and_query + "\n" + service_id + "\n" + timestamp + "\n" + nonce + "\n" + body`.
+Plane's Runtime gateway generates these headers.
 
 ## Execution Request
 

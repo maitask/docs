@@ -9,6 +9,7 @@
 - `maitask http --host --port`
 - `maitask grpc --host --port`
 - `maitask serve --http-host --http-port --grpc-host --grpc-port`
+- `maitask dev [--port 8080] [--watch .]`
 
 ## Package Engineering Commands
 
@@ -20,10 +21,12 @@
 - `maitask debug <package> [--trace]`
 - `maitask deps [path]`
 
-## Security and Output Commands
+## Security, Release, and Output Commands
 
 - `maitask keygen --out <file> --name <name>`
 - `maitask sign --file <file> --key <file> --name <name>`
+- `maitask sign-artifact --file <archive> --version <ver> --target-triple <triple> [--compression tar.gz] --key <file> --name <name>`
+- `maitask update-agent [--binary-path <path>] [--state-dir <dir>] [--staging-dir <dir>] [--backup-dir <dir>] [--restart-mode spawn|supervisor] [--once]`
 - `maitask output --execution-id <id> --adapter <type> --config <json|file> [--data <json|file>]`
 
 ## Resource Commands
