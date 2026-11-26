@@ -44,7 +44,7 @@ export default async function RootLayout({
           dark: '#09090b'
         }}
       >
-        <style>{`html.dark .brand-mark { filter: invert(1); }`}</style>
+        <style>{`.brand-mark-dark { display: none; } html.dark .brand-mark-light { display: none; } html.dark .brand-mark-dark { display: inline-block; }`}</style>
       </Head>
       <body>
         <Layout {...themeConfig} pageMap={await getPageMap()}>
