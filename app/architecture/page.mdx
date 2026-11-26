@@ -33,7 +33,7 @@
 
 ## Key Cross-Service Contracts
 
-- **Execution lifecycle**: `pending | running | completed | failed | cancelled | timeout`
+- **Execution lifecycle**: `queued | running | cancelling | completed | failed | cancelled | timeout` (`cancelling` holds reserved credits and active lease until worker settlement or reaper expiry)
 - **Credits lifecycle**: `reserve -> consume/refund`, including model token rates
 - **Workflow agent node**: a bounded package-as-tool loop. Each planner or tool
   step is a child package execution. The node fails closed at the step limit.

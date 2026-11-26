@@ -8,8 +8,8 @@ Build or run Runtime from source only on a development machine:
 cd runtime
 cargo build --locked
 cargo run --locked -- serve \
-  --http-host 127.0.0.1 --http-port 8080 \
-  --grpc-host 127.0.0.1 --grpc-port 50051
+  --http-host 127.0.0.1 --http-port 18182 \
+  --grpc-host 127.0.0.1 --grpc-port 18192
 ```
 
 Use `http` or `grpc` when only one protocol listener is required.

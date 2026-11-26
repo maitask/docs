@@ -42,26 +42,23 @@ keys must use `read`, `write`, or `admin`; choose the lowest level that supports
 
 ### Capability discovery
 
-Frontend must load provider capabilities from:
+Frontend checkout must load hosted purchase policy and enabled payment methods from:
 
-- `GET /payments/config`
+- `GET /credits/checkout-config`
+- `GET /credits/quote?amount=<credits>`
 
-Response fields used by UI:
-
-- `supported_card_brands`
-- `supported_providers[]` (`stripe`, `paypal`, optional `alipay`, `wechat_pay`)
-- `payment_enabled`
+Saved-card management separately reads `GET /payments/config` to determine whether Stripe cards can be saved.
 
 ### Top-up behavior
 
 - `GET /payments` and `GET /payments/stats` use the same organization payment totals as the billing summary. History is paginated. Provider identifiers stay off these responses.
 - `GET /organizations/usage/events` returns events with the standard pagination envelope.
 - Endpoint: `POST /credits/topup`
-- `payment_method` accepts configured real providers only.
-  - provider id (`stripe`, `paypal`, `alipay`, `wechat_pay`)
-  - saved payment method UUID
+- `payment_method` accepts enabled payment-method family identifiers returned by `GET /credits/checkout-config`:
+  - `card`, `alipay`, `wechat_pay`, or `paypal`
 - Response behavior:
-  - `payment_url` exists: external checkout flow (Stripe/PayPal)
+  - hosted providers (`stripe`, `paypal`) return `payment_url` and settle through webhooks
+  - when `payment_enabled=false`, `/credits/topup` rejects requests (`400`) and credits come from starter bonus or audited admin grants
   - provider webhooks settle successful payments and grant credits
 
 ### Webhook completion
@@ -110,6 +107,6 @@ Plane uses a unified envelope:
 
 ## Release Notes For Integrators
 
-- Treat `/payments/config` as source of truth; do not hardcode providers.
-- In free mode, absence of `payment_url` from `/credits/topup` is a success path, not an error.
+- Treat `GET /credits/checkout-config` and `GET /credits/quote` as the source of truth for hosted checkout; use `GET /payments/config` only for saved Stripe card availability.
+- When `payment_enabled=false` (credits-only mode) or `credits_enabled=false` (unlimited mode), user checkout is disabled; use administrator grants (`POST /admin/credits/grant`) when credit grants are needed.
 - Keep admin-only and user-scoped routes protected by backend auth checks; frontend visibility checks are not sufficient.

@@ -8,7 +8,7 @@ This module covers:
 
 - execution billing lifecycle (`reserve` / `consume` / `refund`)
 - user top-up lifecycle (`topup`, webhook completion, history)
-- payment provider capability discovery (`/payments/config`)
+- checkout capability and quote discovery (`/credits/checkout-config`, `/credits/quote`)
 - deployment modes (paid, free, unlimited)
 
 ## Core Data Contracts
@@ -43,8 +43,8 @@ Each mutation writes an immutable row with:
 
 ### User top-up
 
-1. Frontend loads provider capabilities from `GET /payments/config`.
-2. User selects amount and provider, then calls `POST /credits/topup`.
+1. Frontend loads checkout policy and enabled payment methods from `GET /credits/checkout-config` and calculates totals with `GET /credits/quote`.
+2. User selects credits and an enabled payment method (`card`, `alipay`, `wechat_pay`, `paypal`), then calls `POST /credits/topup`.
 3. Paid providers (Stripe/PayPal) return a checkout URL and stay `pending` until webhook completion.
 4. Webhook completion updates payment status and applies credits atomically.
 5. Administrator credit grants are separate audited operations and do not use user self-service checkout.
@@ -58,7 +58,7 @@ Each mutation writes an immutable row with:
 - Stripe WeChat Pay checkout (`wechat_pay.client=web`)
 - PayPal checkout
 
-Provider exposure is runtime-configurable and reflected by `/payments/config`.
+Provider exposure is controlled through Plane platform policy and reflected by `/credits/checkout-config` (while `/payments/config` reflects saved Stripe card availability).
 
 ## Deployment Modes
 
