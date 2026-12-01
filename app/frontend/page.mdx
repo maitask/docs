@@ -8,23 +8,22 @@ Public Website (`maitask.com`):
 
 - `/`, `/tasks`, `/tasks/:slug`, `/workflows`, `/pricing`, `/terms`, `/privacy` (also available under `/en/*` and `/zh/*`)
 - `www.maitask.com/*` redirects (`301`) to `https://maitask.com/*`
-- Legacy console/auth paths (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/app/*`, `/ops/*`) redirect (`308`) to `https://app.maitask.com`
-- Reads public package metadata directly from `GET https://api.maitask.com/packages?visibility=public` and `GET https://api.maitask.com/packages/descriptor?name=...` without credentials, and deep-links interactive execution to `https://app.maitask.com/app/playground?package=...`
+- Legacy console/auth paths (`/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`, `/ops/*`) redirect (`308`) to `https://app.maitask.com`
+- Reads public package metadata directly from `GET https://api.maitask.com/packages?visibility=public` and `GET https://api.maitask.com/packages/descriptor?name=...` without credentials, and deep-links interactive execution to `https://app.maitask.com/playground?package=...`
 
 Console Authentication (`app.maitask.com`):
 
 - `/login`, `/register`, `/forgot-password`, `/reset-password`, `/verify-email`
-- `/` redirects to `/app/dashboard` when signed in or `/login` otherwise
-- `/playground` redirects permanently (`308` at edge, client redirect in router) to `/app/playground`
-- Legacy public paths (`/capabilities`, `/pricing`, `/tasks`, `/products`, `/terms`, `/privacy`) redirect (`301`) to `https://maitask.com`
+- `/` redirects to `/dashboard` when signed in or `/login` otherwise
+- Legacy public paths (`/capabilities`, `/pricing`, `/tasks`, `/workflows-preview`, `/products`, `/terms`, `/privacy`) redirect (`301`) to `https://maitask.com`
 - `robots.txt` disallows crawling (`Disallow: /`)
 
-User Console (`/app/*`):
+User Console (root routes on `app.maitask.com`):
 
-- `/app/dashboard`, `/app/playground`, `/app/packages`, `/app/executions`, `/app/workflows`, `/app/schedules`
-- `/app/adapters`, `/app/analytics`
-- `/app/settings`, `/app/notifications`, `/app/organizations`, `/app/roles`
-- `/app/credits`, `/app/billing`, `/app/usage`
+- `/dashboard`, `/playground`, `/packages`, `/executions`, `/workflows`, `/schedules`
+- `/adapters`, `/analytics`
+- `/settings`, `/notifications`, `/organizations`, `/roles`
+- `/credits`, `/billing`, `/usage`
 
 Administration Console (`/ops/*`, platform administrators only):
 
@@ -51,7 +50,7 @@ Administration Console (`/ops/*`, platform administrators only):
 
 - Token-based auth is persisted in browser storage, with a synced cookie for WebSocket auth.
 - The Plane API client handles timeout, cache deduplication, and normalized errors.
-- Browser workflows and `/app/playground` communicate directly with Plane APIs, never directly with Runtime.
+- Browser workflows and `/playground` communicate directly with Plane APIs, never directly with Runtime.
 - Workflow package nodes render official package option schemas as forms.
 - Workflow agent nodes configure a goal, model credentials, step limit, and an allowlist of published packages. Draft generation proposes a graph for review before the workflow is created.
 - Execution updates arrive through Plane WebSocket endpoints.

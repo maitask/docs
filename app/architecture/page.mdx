@@ -11,7 +11,7 @@
 ## Request and Execution Flow
 
 1. Visitor explores public capabilities, pricing, and public package metadata on Website (`maitask.com`), then transitions to Console (`app.maitask.com`) to sign in or run packages directly.
-2. Console calls Plane APIs for authentication, package metadata, interactive `/app/playground` runs, credits, workflows, and executions.
+2. Console calls Plane APIs for authentication, package metadata, interactive `/playground` runs, credits, workflows, and executions.
 3. Plane validates identity and permissions, then orchestrates Runtime execution.
 4. Plane sends package `code` and `version` inline to a managed Runtime worker.
    Isolated CLI runs may use a local packages directory instead.
