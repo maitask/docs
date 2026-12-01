@@ -2,7 +2,7 @@ export default {
   index: 'Overview',
   architecture: 'Architecture',
   quickstart: 'Quick Start',
-  frontend: 'Plane Frontend',
+  frontend: 'Console',
   plane: 'Plane API',
   runtime: 'Runtime',
   integrations: 'Integrations',

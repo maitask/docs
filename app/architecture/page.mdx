@@ -2,21 +2,22 @@
 
 ## Components
 
-1. **Plane Frontend** (`plane-frontend`)
-2. **Plane API** (`plane`)
-3. **Runtime Engine** (`runtime`)
-4. **PostgreSQL / Redis / Object Storage**
+1. **Website** (`website`, `https://maitask.com`)
+2. **Console** (`console`, `https://app.maitask.com`)
+3. **Plane API** (`plane`, `https://api.maitask.com`)
+4. **Runtime Engine** (`runtime`)
+5. **PostgreSQL / Redis / Object Storage**
 
 ## Request and Execution Flow
 
-1. User signs in through Plane Frontend.
-2. Frontend calls Plane APIs for package metadata, credits, workflows, and executions.
+1. Visitor explores public capabilities, pricing, and public package metadata on Website (`maitask.com`), then transitions to Console (`app.maitask.com`) to sign in or run packages directly.
+2. Console calls Plane APIs for authentication, package metadata, interactive `/app/playground` runs, credits, workflows, and executions.
 3. Plane validates identity and permissions, then orchestrates Runtime execution.
 4. Plane sends package `code` and `version` inline to a managed Runtime worker.
    Isolated CLI runs may use a local packages directory instead.
 5. Runtime executes the package in a sandbox and returns output/status.
 6. Plane persists execution records, credits transactions, notifications, and analytics.
-7. Frontend receives latest state via API polling and WebSocket channels.
+7. Console receives latest state via API polling and WebSocket channels.
 
 ## Runtime Communication Model
 

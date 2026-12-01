@@ -6,29 +6,30 @@
   `/data/coding/maitask`; use `mosy-nebula` when its private alias is reachable.
 - Production Plane and console host: `uldsa` by default, with deployment state
   under `/data/maitask`; use `uldsa-nebula` only after verifying connectivity.
-- Public hosts: `maitask.com` for the console and `api.maitask.com` for Plane.
+- Public hosts: `maitask.com` (`www.maitask.com` 301 to apex) for the website, `app.maitask.com` for the console, and `api.maitask.com` for Plane.
 - Managed Runtime nodes, all in `node_pool=shared`: `runtime-uldsa`,
   `runtime-uldsb`, `runtime-bds`, `runtime-kr1012`, and `runtime-kr1038`
   (`x86_64-unknown-linux-gnu`); `runtime-kr0912`
   (`aarch64-unknown-linux-gnu`).
 
-Do not build source on production or Runtime worker nodes. Plane and Plane
-Frontend use production container images. Managed Runtime workers use signed
+Do not build source on production or Runtime worker nodes. Plane and Console
+use production container images. Managed Runtime workers use signed
 native binaries and download only the artifact for their target triple.
 
-## Plane And Frontend
+## Plane And Console
 
 Run from `/data/coding/maitask/plane` on the build host after Plane and
-Frontend repositories are committed and clean:
+Console repositories are committed and clean:
 
 ```bash
 scripts/deploy-production-stack.sh --production-host uldsa
 ```
 
-The script builds and validates both images, validates the Cloudflare Worker
-build, transfers the images, updates production image settings, restarts only
-Plane and Frontend, and runs internal and public smoke checks. Runtime is not
-part of this container deployment.
+The script builds and validates both images, validates the Cloudflare Console
+Worker build (`maitask-console`), transfers the images, updates production
+image settings, restarts only Plane and Console containers, and runs internal
+and public smoke checks. Runtime is not part of this container deployment.
+Deploy `website/` separately with `npm run deploy:cloudflare` for `maitask.com`.
 
 ## Runtime Release
 
@@ -95,13 +96,14 @@ diagnostics.
 
 ```bash
 curl -fsS https://maitask.com/ >/dev/null
+curl -fsS https://app.maitask.com/login >/dev/null
 curl -fsS https://api.maitask.com/health >/dev/null
 curl -sS -o /dev/null -w '%{http_code} %{redirect_url}\n' https://www.maitask.com/
 curl -sS -o /dev/null -w '%{http_code}\n' https://api.maitask.com/runtime/nodes
 ssh uldsa 'cd /data/maitask && docker compose ps'
 ```
 
-Expected results are frontend HTTP 200, `www` HTTP 301 to `maitask.com`, healthy
+Expected results are website HTTP 200, console `/login` HTTP 200, `www` HTTP 301 to `maitask.com`, healthy
 Plane dependencies, HTTP 401 for the unauthenticated protected API, and healthy
 production Compose services. Verify each Runtime host separately with:
 

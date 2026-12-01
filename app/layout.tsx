@@ -12,7 +12,7 @@ export const metadata: Metadata = {
     template: '%s | Maitask Documentation'
   },
   description:
-    'Official Maitask platform documentation for Plane Frontend, Plane API, Runtime, operations, and integrations.',
+    'Official Maitask platform documentation for Website, Console, Plane API, Runtime, operations, and integrations.',
   icons: {
     icon: '/favicon.svg',
     shortcut: '/favicon.svg'

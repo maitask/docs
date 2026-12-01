@@ -1,6 +1,6 @@
 # Maitask Docs Rules
 
-Read root `AGENTS.md` first. Keep documentation scoped strictly to implemented behavior across `plane`, `plane-frontend`, `runtime`, and `packages`.
+Read root `AGENTS.md` first. Keep documentation scoped strictly to implemented behavior across `plane`, `console`, `website`, `runtime`, and `packages`.
 
 ## Quality Gates
 

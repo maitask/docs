@@ -1,10 +1,11 @@
 # Maitask Documentation
 
-Maitask is a modular automation platform with three core product surfaces:
+Maitask is a modular automation platform with four core product components:
 
-- **Plane Frontend**: operator console for package management, execution control, workflows, schedules, notifications, and billing.
-- **Plane**: control-plane API for identity, package registry, credits, workflows, scheduling, notifications, and runtime orchestration. Workflows may include a bounded package-as-tool agent node; model-assisted drafts require human confirmation before a workflow is created.
-- **Runtime**: high-performance execution engine for package loading, sandboxed execution, adapters, and service-to-service integration with Plane.
+- **Website**: public showcase (`website`) hosted at `https://maitask.com` covering task templates, live public package metadata browsing, workflow showcase, pricing calculator, and legal pages.
+- **Console**: operator and user console (`console`) hosted at `https://app.maitask.com` for authentication, package management, interactive API execution (`/app/playground`), workflows, schedules, notifications, billing, and platform administration.
+- **Plane**: control-plane API (`plane`) for identity, package registry, credits, workflows, scheduling, notifications, and runtime orchestration. Workflows may include a bounded package-as-tool agent node; model-assisted drafts require human confirmation before a workflow is created.
+- **Runtime**: high-performance execution engine (`runtime`) for package loading, sandboxed execution, adapters, and service-to-service integration with Plane.
 
 ## Documentation Scope
 
@@ -20,6 +21,7 @@ This site is the canonical platform documentation for:
 
 - Plane codebase: `plane/src`
 - Runtime codebase: `runtime/src`
-- Plane Frontend codebase: `plane-frontend/src`
+- Console codebase: `console/src`
+- Website codebase: `website/src`
 
 The pages in this site are maintained to match those implementations.
